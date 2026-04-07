@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/* Base font */
+*,
+body {
+  font-family: "Nunito", sans-serif;
+}
+
+/* --------------------
+   Swiper Pagination
+-------------------- */
+.swiper-pagination-bullet {
+  width: 8px !important;
+  height: 8px !important;
+  background: #888 !important;
+}
+
+.swiper-pagination-bullet-active {
+  width: 12px !important;
+  height: 12px !important;
+  background: #ff751f !important;
+}
+
+/* --------------------
+   Swiper Navigation Buttons
+-------------------- */
+.swiper-button-next,
+.swiper-button-prev {
+  width: 40px;
+  height: 40px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  color: #ff751f !important; /* arrow color */
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  font-size: 0 !important; /* hide default arrows */
+}
+
+.swiper-button-next svg,
+.swiper-button-prev svg {
+  width: 22px;
+  height: 22px;
+  fill: #ff751f;
+}
+
+/* Optional: If you want Tailwind @apply for bullets */
+.swiper-pagination-bullet {
+  @apply rounded-full;
+}
+
+.swiper-pagination-bullet-active {
+  @apply rounded-full;
+}
+
+/* --------------------
+   Icon color helper
+-------------------- */
+.icon-color path {
+  color: #ff751f !important;
+}
