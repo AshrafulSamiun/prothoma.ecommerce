@@ -1,17 +1,16 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { toast } from "sonner";
 import { setToken } from "../sidebarSlice";
-
-//export const baseURL = "https://ecomdemo1.cloudestatetech.com/api";
-export const baseURL = "http://localhost:8000/api";
+export const baseURL = "https://prothoma.regalknitwear.com/api";
+//export const baseURL = "http://localhost:8000/api";
 
 export const registerUser = createAsyncThunk(
     "auth/registerUser",
     async (userData, { rejectWithValue }) => {
         try {
             const res = await fetch(
-               // "https://ecomdemo1.cloudestatetech.com/api/register",
-                 "http://localhost:8000/api/register",
+                "https://prothoma.regalknitwear.com/api/register",
+                // "http://localhost:8000/api/register",
                 {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },

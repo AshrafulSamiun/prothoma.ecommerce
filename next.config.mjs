@@ -5,23 +5,18 @@ const nextConfig = {
             {
                 protocol: "https",
                 hostname: "images.unsplash.com",
-                port: "",
-                pathname: "/**",
             },
             {
                 protocol: "https",
-                hostname: "ecomdemo1.cloudestatetech.com",
-                port: "",
-                pathname: "/**",
+                hostname: "prothoma.regalknitwear.com",
             },
-            
             {
                 protocol: "http",
                 hostname: "localhost",
                 port: "8000",
-                pathname: "/**",
             },
         ],
+        unoptimized: true,
     },
 };
 

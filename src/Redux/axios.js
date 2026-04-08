@@ -1,7 +1,7 @@
 const { default: axios } = require("axios");
 
 const api = axios.create({
-    baseURL: "https://ecomdemo1.cloudestatetech.com/api/",
+    baseURL: "https://prothoma.regalknitwear/api/",
     headers: {
         "Content-Type": "application/json",
     },
