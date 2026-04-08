@@ -8,18 +8,9 @@ import {
 import { getAllProductForFrontend } from "@/Redux/hook/productHook";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState, Fragment } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
-import React from "react";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
 import {
-    ChevronLeft,
-    ChevronRight,
-    Heart,
     ShoppingBag,
     Search,
     Calendar,
@@ -34,6 +25,7 @@ import { useParams, useRouter } from "next/navigation";
 import { addToCart } from "@/Redux/hook/addToCartHook";
 import { ProductModel } from "../components/product-model";
 import { OurPartner } from "../components/our-partner";
+import { ProductSlider } from "../components/ProductSlider";
 
 const navPills = [
     {
@@ -167,8 +159,6 @@ export const HomePageViews = () => {
     const dispatch = useDispatch();
     const router = useRouter();
     const pathName = useParams();
-    const nextRef = useRef(null);
-    const prevRef = useRef(null);
     const [quickViewOpen, setQuickViewOpen] = useState(false);
     const [quickViewId, setQuickViewId] = useState(null);
     const [currentSlide, setCurrentSlide] = useState(0);
@@ -440,7 +430,7 @@ export const HomePageViews = () => {
                             }
 
                             return (
-                                <React.Fragment key={categoryIndex}>
+                                <Fragment key={categoryIndex}>
                                     <section
                                         key={category.id}
                                         className="py-12 px-4 bg-stone-100"
@@ -479,177 +469,11 @@ export const HomePageViews = () => {
                                                 </Link>
                                             </div>
 
-                                            <div className="relative">
-                                                <Swiper
-                                                    modules={[
-                                                        Navigation,
-                                                        Pagination,
-                                                    ]}
-                                                    spaceBetween={16}
-                                                    navigation={{
-                                                        nextEl: nextRef.current,
-                                                        prevEl: prevRef.current,
-                                                    }}
-                                                    onBeforeInit={(swiper) => {
-                                                        swiper.params.navigation.nextEl =
-                                                            nextRef.current;
-                                                        swiper.params.navigation.prevEl =
-                                                            prevRef.current;
-                                                    }}
-                                                    pagination={{
-                                                        clickable: true,
-                                                    }}
-                                                    breakpoints={{
-                                                        0: {
-                                                            slidesPerView: 1.5,
-                                                        },
-                                                        640: {
-                                                            slidesPerView: 2.5,
-                                                        },
-                                                        1024: {
-                                                            slidesPerView: 4,
-                                                        },
-                                                        1280: {
-                                                            slidesPerView: 5,
-                                                        },
-                                                    }}
-                                                    loop
-                                                >
-                                                    {categoryProducts
-                                                        .slice(0, 10)
-                                                        .map((item) => (
-                                                            <SwiperSlide
-                                                                key={item.id}
-                                                            >
-                                                                <div className="group bg-white rounded-[15px] shadow-lg p-4">
-                                                                    <Link
-                                                                        href={`/product/${item.id}`}
-                                                                    >
-                                                                        <div className="relative aspect-[3/4] overflow-hidden bg-[#f5f0e8] rounded-[15px] mb-3">
-                                                                            {item
-                                                                                ?.product_images?.[0]
-                                                                                ?.product_image ? (
-                                                                                <Image
-                                                                                    src={
-                                                                                        item
-                                                                                            ?.product_images?.[0]
-                                                                                            ?.product_image
-                                                                                    }
-                                                                                    alt={
-                                                                                        item?.name
-                                                                                    }
-                                                                                    fill
-                                                                                    className="object-cover"
-                                                                                />
-                                                                            ) : (
-                                                                                <div className="flex items-center justify-center h-full text-stone-400">
-                                                                                    No
-                                                                                    Image
-                                                                                </div>
-                                                                            )}
-                                                                            {item
-                                                                                ?.variants?.[0]
-                                                                                ?.discount
-                                                                                ?.discount_percentage >
-                                                                                0 && (
-                                                                                <span className="absolute top-2 left-2 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded">
-                                                                                    -
-                                                                                    {Math.round(
-                                                                                        item
-                                                                                            ?.variants?.[0]
-                                                                                            ?.discount
-                                                                                            ?.discount_percentage,
-                                                                                    )}
-
-                                                                                    %
-                                                                                </span>
-                                                                            )}
-                                                                        </div>
-                                                                    </Link>
-                                                                    <Link
-                                                                        href={`/product/${item.id}`}
-                                                                    >
-                                                                        <h3 className="text-sm font-medium line-clamp-1 text-stone-800">
-                                                                            {
-                                                                                item?.name
-                                                                            }
-                                                                        </h3>
-                                                                    </Link>
-                                                                    <div className="flex items-center gap-2 mt-1">
-                                                                        <span className="text-stone-900 font-semibold">
-                                                                            $
-                                                                            {item
-                                                                                ?.variants?.[0]
-                                                                                ?.selling_price ||
-                                                                                item
-                                                                                    ?.variants?.[0]
-                                                                                    ?.price ||
-                                                                                0}
-                                                                        </span>
-                                                                        {item
-                                                                            ?.variants?.[0]
-                                                                            ?.price &&
-                                                                            item
-                                                                                ?.variants?.[0]
-                                                                                ?.selling_price &&
-                                                                            item
-                                                                                ?.variants?.[0]
-                                                                                ?.price >
-                                                                                item
-                                                                                    ?.variants?.[0]
-                                                                                    ?.selling_price && (
-                                                                                <span className="text-stone-500 text-sm line-through">
-                                                                                    $
-                                                                                    {
-                                                                                        item
-                                                                                            ?.variants?.[0]
-                                                                                            ?.price
-                                                                                    }
-                                                                                </span>
-                                                                            )}
-                                                                    </div>
-                                                                    <div className="flex gap-2 mt-3">
-                                                                        <button
-                                                                            onClick={() =>
-                                                                                handleAddToCart(
-                                                                                    item,
-                                                                                )
-                                                                            }
-                                                                            className="flex-1 bg-stone-900 text-white text-sm py-2 rounded-lg hover:bg-stone-800 transition"
-                                                                        >
-                                                                            Add
-                                                                            to
-                                                                            Cart
-                                                                        </button>
-                                                                        <button
-                                                                            onClick={() =>
-                                                                                handleWishlist(
-                                                                                    item,
-                                                                                )
-                                                                            }
-                                                                            className="w-10 h-10 bg-stone-100 rounded-lg flex items-center justify-center hover:bg-stone-200 transition"
-                                                                        >
-                                                                            <Heart className="w-4 h-4" />
-                                                                        </button>
-                                                                    </div>
-                                                                </div>
-                                                            </SwiperSlide>
-                                                        ))}
-                                                </Swiper>
-
-                                                <div
-                                                    ref={prevRef}
-                                                    className="swiper-button-prev absolute top-1/2 left-0 -translate-y-1/2 z-10 w-10 h-10 bg-white rounded-full shadow flex items-center justify-center hover:bg-stone-100 transition -ml-5"
-                                                >
-                                                    <ChevronLeft className="w-5 h-5 text-stone-700" />
-                                                </div>
-                                                <div
-                                                    ref={nextRef}
-                                                    className="swiper-button-next absolute top-1/2 right-0 -translate-y-1/2 z-10 w-10 h-10 bg-white rounded-full shadow flex items-center justify-center hover:bg-stone-100 transition -mr-5"
-                                                >
-                                                    <ChevronRight className="w-5 h-5 text-stone-700" />
-                                                </div>
-                                            </div>
+                                            <ProductSlider
+                                                products={categoryProducts}
+                                                onAddToCart={handleAddToCart}
+                                                onAddToWishlist={handleWishlist}
+                                            />
 
                                             <div className="text-center mt-8">
                                                 <Link
@@ -694,7 +518,7 @@ export const HomePageViews = () => {
                                                 </div>
                                             </section>
                                         )}
-                                </React.Fragment>
+                                </Fragment>
                             );
                         })}
                 </div>

@@ -1,8 +1,8 @@
 import { HomePageViews } from "@/modules/home-page/ui/views/home-page-views";
 
 export const metadata = {
-    title: "Free Soul | Home",
-    description: "Free Soul clothing brand storefront",
+    title: "Cloud State | Home",
+    description: "Cloud State clothing brand storefront",
     icons: {
         icon: "/favicon.png",
     },
