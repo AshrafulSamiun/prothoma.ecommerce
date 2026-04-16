@@ -163,7 +163,7 @@ export default function SidebarLayout({ children }) {
                         {/* Left: Hamburger + Logo */}
                         <div className="flex items-center space-x-4">
                             <button
-                                className="text-white hover:text-orange-400"
+                                className="md:hidden text-white hover:text-orange-400"
                                 onClick={() => setIsOpen(true)}
                             >
                                 <svg
@@ -183,13 +183,13 @@ export default function SidebarLayout({ children }) {
                             </button>
                             <Link
                                 href="/"
-                                className="text-2xl font-bold tracking-wide text-white"
+                                className="text-sm md:text-2xl font-bold tracking-wide text-white"
                             >
                                 Cloud State
                             </Link>
                         </div>
                         {/* Group: Category Dropdown + Search Bar */}
-                        <div className="flex items-center flex-1 max-w-2xl mx-8 gap-4">
+                        <div className="hidden md:flex  items-center flex-1 max-w-2xl mx-8 gap-4">
                             <div className="bg-white rounded-full flex items-center flex-1">
                                 {/* Category Dropdown */}
                                 <div

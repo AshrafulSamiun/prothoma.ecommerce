@@ -163,7 +163,7 @@ export const ShopHeader = () => {
         <div>
             <button
                 onClick={() => setOpen(true)}
-                className="md:hidden mb-4 flex items-center gap-2 bg-gradient-to-r from-orange-500 to-orange-600 text-white px-5 py-2.5 rounded-xl font-medium shadow-lg hover:shadow-xl transition-all hover:scale-105"
+                className="max-[779px]:hidden mb-4 flex items-center gap-2 bg-gradient-to-r from-orange-500 to-orange-600 text-white px-5 py-2.5 rounded-xl font-medium shadow-lg hover:shadow-xl transition-all hover:scale-105"
             >
                 <FilterIcon />
                 Filters
@@ -177,13 +177,13 @@ export const ShopHeader = () => {
             {open && (
                 <div
                     onClick={() => setOpen(false)}
-                    className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 md:hidden"
+                    className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 max-[779px]:hidden"
                 />
             )}
 
             <aside
-                className={`fixed md:static top-0 right-0 h-full w-80 max-w-[90vw] bg-white rounded-l-2xl shadow-2xl p-6 space-y-5 transform transition-transform z-50 overflow-y-auto
-                ${open ? "translate-x-0" : "translate-x-full md:translate-x-0"}`}
+                className={`fixed max-[779px]:hidden lg:static top-0 right-0 h-full w-80 max-w-[90vw] bg-white rounded-l-2xl shadow-2xl p-6 space-y-5 transform transition-transform z-50 overflow-y-auto
+                ${open ? "translate-x-0" : "translate-x-full lg:translate-x-0"}`}
             >
                 <div className="flex items-center justify-between">
                     <h2 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
@@ -194,7 +194,7 @@ export const ShopHeader = () => {
                     </h2>
                     <button
                         onClick={() => setOpen(false)}
-                        className="md:hidden p-2 hover:bg-gray-100 rounded-full transition-colors"
+                        className="max-[779px]:hidden p-2 hover:bg-gray-100 rounded-full transition-colors"
                     >
                         <CloseIcon />
                     </button>

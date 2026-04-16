@@ -303,27 +303,27 @@ export const CollectionViews = () => {
     return (
         <div className={`pb-10 ${isClothes ? "space-y-6" : "space-y-8"}`}>
             <section className={sectionShellClass}>
-                <div className="flex flex-col gap-4 border-b border-stone-100 pb-5 lg:flex-row lg:items-end lg:justify-between">
+                <div className="flex flex-col gap-3 md:gap-4 border-b border-stone-100 pb-4 md:pb-5 lg:flex-row lg:items-end lg:justify-between">
                     <div>
-                        <p className="text-[11px] uppercase tracking-[0.28em] text-stone-500">
+                        <p className="text-[10px] md:text-[11px] uppercase tracking-[0.28em] text-stone-500">
                             {theme.promoTitle}
                         </p>
-                        <h3 className="mt-2 font-serif text-3xl text-stone-900">
+                        <h3 className="mt-1 md:mt-2 font-serif text-xl md:text-3xl text-stone-900">
                             {products.length} pieces in this edit
                         </h3>
-                        <p className="mt-2 max-w-2xl text-sm leading-7 text-stone-600">
+                        <p className="mt-1 md:mt-2 max-w-2xl text-xs md:text-sm leading-5 md:leading-7 text-stone-600">
                             {theme.promoText}
                         </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-2 md:gap-3">
                         <select
                             value={sort}
                             onChange={(e) => {
                                 setSort(e.target.value);
                                 setPage(1);
                             }}
-                            className="rounded-full border border-stone-300 px-4 py-3 text-sm text-stone-700 outline-none"
+                            className="rounded-full border border-stone-300 px-3 md:px-4 py-2 md:py-3 text-xs md:text-sm text-stone-700 outline-none"
                         >
                             <option value="newest">Newest First</option>
                             <option value="price_asc">
@@ -340,14 +340,14 @@ export const CollectionViews = () => {
                                 setPerPage(Number(e.target.value));
                                 setPage(1);
                             }}
-                            className="rounded-full border border-stone-300 px-4 py-3 text-sm text-stone-700 outline-none"
+                            className="rounded-full border border-stone-300 px-3 md:px-4 py-2 md:py-3 text-xs md:text-sm text-stone-700 outline-none"
                         >
-                            <option value={12}>12 Products</option>
-                            <option value={24}>24 Products</option>
-                            <option value={36}>36 Products</option>
+                            <option value={12}>12</option>
+                            <option value={24}>24</option>
+                            <option value={36}>36</option>
                         </select>
 
-                        <div className="flex items-center gap-2 rounded-full border border-stone-300 p-1">
+                        <div className="hidden md:flex items-center gap-2 rounded-full border border-stone-300 p-1">
                             <button
                                 onClick={() => setGrid(2)}
                                 className={`rounded-full p-2 ${grid === 2 ? "bg-stone-900 text-white" : "text-stone-500"}`}
@@ -375,9 +375,9 @@ export const CollectionViews = () => {
 
                 <div
                     id="collection-grid"
-                    className={`mt-6 grid gap-x-4 gap-y-8 ${
+                    className={`mt-4 md:mt-6 grid gap-x-3 md:gap-x-4 gap-y-6 md:gap-y-8 ${
                         isClothes
-                            ? "grid-cols-1 md:grid-cols-2 xl:grid-cols-3"
+                            ? "grid-cols-2 md:grid-cols-2 xl:grid-cols-3"
                             : isBestSellers
                               ? "grid-cols-2 md:grid-cols-3 xl:grid-cols-4"
                               : gridClass
@@ -525,25 +525,25 @@ export const CollectionViews = () => {
                                           </div>
                                       </Link>
 
-                                      <div className="space-y-2 px-1">
-                                          <Link href={`/product/${item.id}`}>
-                                              <h3 className="text-[15px] text-stone-900 transition hover:text-stone-600">
-                                                  {item.name}
-                                              </h3>
-                                          </Link>
-                                          <div className="flex items-center justify-between gap-3">
-                                              <p className="text-sm font-medium text-stone-900">
-                                                  {formatPrice(price)}
-                                              </p>
-                                              <p className="text-xs uppercase tracking-[0.22em] text-stone-400">
-                                                  {category === "new"
-                                                      ? "New Arrival"
-                                                      : isBestSellers
-                                                        ? "Best Seller"
-                                                        : "In Stock"}
-                                              </p>
-                                          </div>
-                                          <div className="flex items-center gap-2">
+<div className="space-y-2 px-0 md:px-1">
+                                           <Link href={`/product/${item.id}`}>
+                                               <h3 className="text-[13px] md:text-[15px] text-stone-900 transition hover:text-stone-600">
+                                                   {item.name}
+                                               </h3>
+                                           </Link>
+                                           <div className="flex items-center justify-between gap-3">
+                                               <p className="text-xs md:text-sm font-medium text-stone-900">
+                                                   {formatPrice(price)}
+                                               </p>
+                                               <p className="text-[10px] md:text-xs uppercase tracking-[0.22em] text-stone-400">
+                                                   {category === "new"
+                                                       ? "New"
+                                                       : isBestSellers
+                                                         ? "Best"
+                                                         : "In Stock"}
+                                               </p>
+                                           </div>
+                                           <div className="hidden md:flex items-center gap-2">
                                               {item?.variants
                                                   ?.slice(0, isClothes ? 6 : 3)
                                                   .map((variant) => (
@@ -574,24 +574,24 @@ export const CollectionViews = () => {
                 </div>
 
                 {!isLoading && !products.length && (
-                    <div className="py-16 text-center">
-                        <p className="text-[11px] uppercase tracking-[0.28em] text-stone-400">
+                    <div className="py-10 md:py-16 text-center">
+                        <p className="text-[10px] md:text-[11px] uppercase tracking-[0.28em] text-stone-400">
                             Nothing here yet
                         </p>
-                        <h3 className="mt-3 font-serif text-3xl text-stone-900">
+                        <h3 className="mt-2 md:mt-3 font-serif text-xl md:text-3xl text-stone-900">
                             This collection is waiting for new pieces.
                         </h3>
                     </div>
                 )}
 
                 {!isClothes && (
-                    <div className="mt-10 flex flex-wrap items-center justify-center gap-2 border-t border-stone-100 pt-6">
+                    <div className="mt-6 md:mt-10 flex flex-wrap items-center justify-center gap-2 border-t border-stone-100 pt-4 md:pt-6">
                         <button
                             onClick={() => goToPage(page - 1)}
                             disabled={page <= 1}
-                            className="inline-flex items-center rounded-full border border-stone-300 px-4 py-2 text-sm text-stone-700 disabled:cursor-not-allowed disabled:opacity-40"
+                            className="inline-flex items-center rounded-full border border-stone-300 px-3 md:px-4 py-1.5 md:py-2 text-xs md:text-sm text-stone-700 disabled:cursor-not-allowed disabled:opacity-40"
                         >
-                            <ChevronLeft className="mr-1 size-4" />
+                            <ChevronLeft className="mr-1 size-3 md:size-4" />
                             Prev
                         </button>
 
@@ -602,7 +602,7 @@ export const CollectionViews = () => {
                             <button
                                 key={pageNumber}
                                 onClick={() => goToPage(pageNumber)}
-                                className={`h-10 w-10 rounded-full text-sm ${
+                                className={`h-8 md:h-10 w-8 md:w-10 rounded-full text-xs md:text-sm ${
                                     pageNumber ===
                                     (pagination?.current_page || 1)
                                         ? "bg-stone-900 text-white"
@@ -616,10 +616,10 @@ export const CollectionViews = () => {
                         <button
                             onClick={() => goToPage(page + 1)}
                             disabled={page >= (pagination?.last_page || 1)}
-                            className="inline-flex items-center rounded-full border border-stone-300 px-4 py-2 text-sm text-stone-700 disabled:cursor-not-allowed disabled:opacity-40"
+                            className="inline-flex items-center rounded-full border border-stone-300 px-3 md:px-4 py-1.5 md:py-2 text-xs md:text-sm text-stone-700 disabled:cursor-not-allowed disabled:opacity-40"
                         >
                             Next
-                            <ChevronRight className="ml-1 size-4" />
+                            <ChevronRight className="ml-1 size-3 md:size-4" />
                         </button>
                     </div>
                 )}

@@ -31,7 +31,7 @@ export const ProductSlider = ({ products, onAddToCart, onAddToWishlist }) => {
                     clickable: true,
                 }}
                 breakpoints={{
-                    0: { slidesPerView: 1.5 },
+                    0: { slidesPerView: 2 },
                     640: { slidesPerView: 2.5 },
                     1024: { slidesPerView: 4 },
                     1280: { slidesPerView: 5 },
@@ -44,9 +44,13 @@ export const ProductSlider = ({ products, onAddToCart, onAddToWishlist }) => {
                         <div className="group bg-white rounded-[15px] shadow-lg p-4">
                             <Link href={`/product/${item.id}`}>
                                 <div className="relative aspect-[3/4] overflow-hidden bg-[#f5f0e8] rounded-[15px] mb-3">
-                                    {item?.product_images?.[0]?.product_image ? (
+                                    {item?.product_images?.[0]
+                                        ?.product_image ? (
                                         <Image
-                                            src={item?.product_images?.[0]?.product_image}
+                                            src={
+                                                item?.product_images?.[0]
+                                                    ?.product_image
+                                            }
                                             alt={item?.name}
                                             fill
                                             className="object-cover"
@@ -56,9 +60,15 @@ export const ProductSlider = ({ products, onAddToCart, onAddToWishlist }) => {
                                             No Image
                                         </div>
                                     )}
-                                    {item?.variants?.[0]?.discount?.discount_percentage > 0 && (
+                                    {item?.variants?.[0]?.discount
+                                        ?.discount_percentage > 0 && (
                                         <span className="absolute top-2 left-2 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded">
-                                            -{Math.round(item?.variants?.[0]?.discount?.discount_percentage)}%
+                                            -
+                                            {Math.round(
+                                                item?.variants?.[0]?.discount
+                                                    ?.discount_percentage,
+                                            )}
+                                            %
                                         </span>
                                     )}
                                 </div>
@@ -70,19 +80,24 @@ export const ProductSlider = ({ products, onAddToCart, onAddToWishlist }) => {
                             </Link>
                             <div className="flex items-center gap-2 mt-1">
                                 <span className="text-stone-900 font-semibold">
-                                    ${item?.variants?.[0]?.selling_price || item?.variants?.[0]?.price || 0}
+                                    $
+                                    {item?.variants?.[0]?.selling_price ||
+                                        item?.variants?.[0]?.price ||
+                                        0}
                                 </span>
-                                {item?.variants?.[0]?.price && item?.variants?.[0]?.selling_price && 
-                                 item?.variants?.[0]?.price > item?.variants?.[0]?.selling_price && (
-                                    <span className="text-stone-500 text-sm line-through">
-                                        ${item?.variants?.[0]?.price}
-                                    </span>
-                                )}
+                                {item?.variants?.[0]?.price &&
+                                    item?.variants?.[0]?.selling_price &&
+                                    item?.variants?.[0]?.price >
+                                        item?.variants?.[0]?.selling_price && (
+                                        <span className="text-stone-500 text-sm line-through">
+                                            ${item?.variants?.[0]?.price}
+                                        </span>
+                                    )}
                             </div>
                             <div className="flex gap-2 mt-3">
                                 <button
                                     onClick={() => onAddToCart(item)}
-                                    className="flex-1 bg-stone-900 text-white text-sm py-2 rounded-lg hover:bg-stone-800 transition"
+                                    className="flex-1 bg-stone-900 text-white text-[11px] md:text-sm py-0 md:py-2 rounded-lg hover:bg-stone-800 transition"
                                 >
                                     Add to Cart
                                 </button>

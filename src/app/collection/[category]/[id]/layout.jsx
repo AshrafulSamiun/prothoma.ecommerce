@@ -99,20 +99,19 @@ const Loyout = ({ children }) => {
     return (
         <div>
             <section
-                className={`overflow-hidden border border-stone-200 bg-[linear-gradient(135deg,#faf7f1_0%,#f5efe7_50%,#ffffff_100%)] rounded-[2rem]"
-                }`}
+                className="overflow-hidden border border-stone-200 bg-[linear-gradient(135deg,#faf7f1_0%,#f5efe7_50%,#ffffff_100%)] rounded-xl md:rounded-[2rem]"
             >
-                <div className="grid gap-0 lg:grid-cols-[3fr_7fr]">
-                    <div className="flex flex-col justify-between px-6 py-8 sm:px-10 sm:py-12">
-                        <div className="space-y-5">
-                            <p className="text-[11px] uppercase tracking-[0.35em] text-stone-500">
+                <div className="grid gap-0 md:grid-cols-1 lg:grid-cols-[3fr_7fr]">
+                    <div className="flex flex-col justify-between px-4 py-6 sm:px-6 sm:py-8 md:px-10 md:py-12">
+                        <div className="space-y-3 md:space-y-5">
+                            <p className="text-[10px] md:text-[11px] uppercase tracking-[0.25em] md:tracking-[0.35em] text-stone-500">
                                 {theme?.eyebrow || "Collection"}
                             </p>
-                            <div className="space-y-3">
-                                <h1 className="max-w-xl font-serif text-4xl leading-none text-stone-900 sm:text-5xl">
+                            <div className="space-y-2 md:space-y-3">
+                                <h1 className="max-w-xl font-serif text-2xl md:text-3xl lg:text-4xl sm:text-4xl leading-none text-stone-900">
                                     {title}
                                 </h1>
-                                <p className="max-w-2xl text-sm leading-7 text-stone-600 sm:text-base">
+                                <p className="max-w-2xl text-xs md:text-sm leading-5 md:leading-7 text-stone-600">
                                     {categoryData?.description ||
                                         theme?.description ||
                                         "A curated mix of standout pieces shaped around this category."}
@@ -120,26 +119,26 @@ const Loyout = ({ children }) => {
                             </div>
                         </div>
 
-                        <div className="mt-8 flex flex-wrap items-end justify-between gap-4 border-t border-stone-200 pt-6">
+                        <div className="mt-6 md:mt-8 flex flex-col md:flex-row items-start md:items-end justify-between gap-3 md:gap-4 border-t border-stone-200 pt-4 md:pt-6">
                             <div>
-                                <p className="text-xs uppercase tracking-[0.25em] text-stone-500">
+                                <p className="text-[10px] md:text-xs uppercase tracking-[0.2em] md:tracking-[0.25em] text-stone-500">
                                     {theme?.accent || "Editorial collection"}
                                 </p>
-                                <p className="mt-2 max-w-md text-sm text-stone-600">
+                                <p className="mt-1 md:mt-2 max-w-md text-xs md:text-sm text-stone-600">
                                     {theme?.note ||
                                         "Built from the latest seeded catalog."}
                                 </p>
                             </div>
                             <a
                                 href="#collection-grid"
-                                className="rounded-full bg-stone-900 px-6 py-3 text-[11px] uppercase tracking-[0.28em] text-white transition hover:bg-stone-700"
+                                className="rounded-full bg-stone-900 px-4 md:px-6 py-2 md:py-3 text-[10px] md:text-[11px] uppercase tracking-[0.2em] md:tracking-[0.28em] text-white transition hover:bg-stone-700"
                             >
                                 Shop The Drop
                             </a>
                         </div>
                     </div>
 
-                    <div className="relative min-h-[340px] bg-stone-200">
+                    <div className="relative min-h-[200px] md:min-h-[340px] bg-stone-200 order-first md:order-last">
                         <Image
                             src={`/categories/${id}.png`}
                             alt={title}
@@ -154,10 +153,12 @@ const Loyout = ({ children }) => {
                 </div>
             </section>
 
-            <div className="grid grid-cols-1 gap-1 container mx-auto py-10 px-6 md:grid-cols-4 md:px-0">
-                <ShopHeader />
+            <div className="grid grid-cols-1 gap-0 md:gap-1 container mx-auto py-3 md:py-10 px-2 md:px-0 md:grid-cols-4">
+                <div className="md:col-span-1 order-2 md:order-1">
+                    <ShopHeader />
+                </div>
 
-                <main className="col-span-3">
+                <main className="col-span-1 md:col-span-3 order-1 md:order-2">
                     <Suspense fallback={<CenterLoader />}>
                         <TimedLoader>{children}</TimedLoader>
                     </Suspense>
